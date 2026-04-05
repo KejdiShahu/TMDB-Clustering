@@ -1,0 +1,7 @@
+# Observations
+
+K-Means with K=2 produced the highest silhouette score of 0.59, which suggests reasonably well-separated clusters. Looking at the cluster profiles, the two groups split quite clearly into low-budget films (median budget ~$11M, revenue ~$12.7M) and high-budget blockbusters (median budget ~$110M, revenue ~$375M), so the algorithm essentially separated mainstream commercial movies from smaller productions. The silhouette scores dropped significantly for K=3 and above (all around 0.22–0.26), which confirms that two clusters is the most natural grouping in this dataset given these features.
+
+DBSCAN with eps=1.5 and min_samples=10 only found one cluster, making a silhouette score impossible to compute. It flagged 175 points (3.6%) as noise, which are likely outlier films with unusual combinations of budget, revenue, or popularity. The fact that it collapsed everything into one cluster suggests the data is fairly dense and continuous without the kind of separated high-density regions that DBSCAN needs to find multiple clusters — tuning eps to a lower value would likely produce more clusters but also more noise.
+
+Overall, K-Means performed better on this dataset, though it is worth noting that the two clusters it found reflect financial scale more than anything meaningful about the films themselves.
